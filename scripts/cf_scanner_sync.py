@@ -243,6 +243,9 @@ def main():
         print("Warning: Missing required environment variables (CF_API_TOKEN, CF_ZONE_ID, CF_TARGET_DOMAIN, CF_EMAIL).")
         print("DNS Synchronization will be skipped, but IP scanning will still proceed!")
         can_sync = False
+    elif base_domain.strip().rstrip(".").lower() == "b.cdog.dpdns.org":
+        print("DNS synchronization skipped for the reverse proxy panel hostname.")
+        can_sync = False
         
     valid_ips_by_region = {}
     if not is_scan_all:
